@@ -1,10 +1,10 @@
 <?php
+require 'Modele.php';
 
-// Contrôleur frontal : instancie un routeur pour traiter la requête entrante
-
-require 'Framework/Routeur.php';
-
-$routeur = new Routeur();
-$routeur->routerRequete();
-
-
+try {
+    $billets = getBillets();
+    require 'vueAccueil.php';
+} catch (Exception $e) {
+    $msgErreur = $e->getMessage();
+    require 'vueErreur.php';
+}
